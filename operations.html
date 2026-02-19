@@ -1,0 +1,383 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Performing calculations from inputs using selected operator" />
+  <title>Calculations</title>
+  <style>
+    .container { max-width: 420px; margin: 2rem auto; font-family: system-ui, sans-serif; line-height: 1.6; }
+    .row { margin: .5rem 0; }
+    #ans { font-weight: 600; }
+  </style>
+</head>
+<body bgcolor="dusk">
+  <div class="container">
+    <div class="row input1">
+      Input 1 :
+      <input type="number" id="inp1" placeholder="e.g., 10" />
+    </div>
+
+    <div class="row input2">
+      Input 2 :
+      <input type="number" id="inp2" placeholder="e.g., 5" />
+    </div>
+
+    <div class="row operate">
+      <select id="operation">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+        <option value="%">%</option>
+      </select>
+    </div>
+
+    <div class="row btn">
+      <button type="button" id="bttn">Calculate</button>
+    </div>
+
+    <div class="row ans">
+      Result: <span id="ans">—</span>
+    </div>
+  </div>
+
+  <script>
+    const inp1El = document.getElementById("inp1");
+    const inp2El = document.getElementById("inp2");
+    const opEl   = document.getElementById("operation");
+    const btn    = document.getElementById("bttn");
+    const ansEl  = document.getElementById("ans");
+
+    btn.addEventListener("click", function () {
+      const a = Number(inp1El.value);
+      const b = Number(inp2El.value);
+      const op = opEl.value;
+
+      // Basic validation
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        ansEl.textContent = "Please enter both numbers.";
+        return;
+      }
+
+      let result;
+      switch (op) {
+        case "+": result = a + b; break;
+        case "-": result = a - b; break;
+        case "*": result = a * b; break;
+        case "/":
+          if (b === 0) {
+            ansEl.textContent = "Cannot divide by zero.";
+            return;
+          }
+          result = a / b;
+          break;
+        case "%":
+          if (b === 0) {
+            ansEl.textContent = "Cannot modulo by zero.";
+            return;
+          }
+          result = a % b;
+          break;
+        default:
+          ansEl.textContent = "Unknown operation.";
+          return;
+      }
+
+      ansEl.textContent = String(result);
+    });
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Attractive, responsive calculator with dropdown operators"/>
+  <title>Calculations</title>
+  <style>
+    :root{
+      --bg1: #000000;         /* slate-900 */
+      --bg2: #101013;         /* slate-800 */
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.18);
+      --text: #e5e7eb;        /* gray-200 */
+      --muted: #94a3b8;       /* slate-400 */
+           /* violet-600 */
+      --primary-700: #6d28d9; /* violet-700 */
+      --accent: #22d3ee;      /* cyan-400 */
+      --error: #f87171;       /* red-400 */
+      --ok: #34d399;          /* emerald-400 */
+      --focus: #38bdf8;       /* sky-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+
+    /* Background gradient */
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(34,211,238,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color: darkkhaki;
+    }
+
+    /* Card */
+    .container{
+      width:min(92vw, 560px);
+      background:var(--card);
+      border:1px solid var(--card-border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 26px 24px;
+      position:relative;
+      overflow:hidden;
+      animation: rise .5s ease-out;
+    }
+    @keyframes rise {
+      from{ transform: translateY(8px); opacity: 0; }
+      to{ transform: translateY(0); opacity: 1; }
+    }
+
+    .header{
+      display:flex; align-items:center; gap:10px; margin-bottom:14px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 6px 18px rgba(124,58,237,.45), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    h1{
+      font-size: clamp(18px, 2.2vw, 24px);
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .tag{
+      font-size:12px; color:var(--muted); margin-top:2px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:8px;
+    }
+
+    /* Field */
+    .field{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    label{
+      font-size: 14px; color: var(--muted);
+    }
+
+    input[type="number"], select{
+      width:100%;
+      font-size:16px;
+      color:var(--text);
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:12px;
+      padding:12px 14px;
+      outline:none;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .05s ease;
+    }
+    input[type="number"]::placeholder{
+      color:#9aa4b2;
+    }
+    input[type="number"]:hover, select:hover{
+      border-color: rgba(255,255,255,0.28);
+    }
+    input[type="number"]:focus, select:focus{
+      border-color: var(--focus);
+      box-shadow: 0 0 0 4px rgba(56,189,248,.18);
+    }
+
+    /* Row for operation & button on wider screens */
+    .row{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    @media (min-width: 560px){
+      .row{
+        grid-template-columns: 1fr 180px;
+        align-items:end;
+      }
+    }
+
+    /* Button */
+    .btn{
+      width:100%;
+      border:none;
+      border-radius:12px;
+      padding:13px 16px;
+      font-size:16px;
+      font-weight:600;
+      color:white;
+      background: linear-gradient(135deg, var(--primary), var(--primary-700));
+      box-shadow: 0 10px 24px rgba(124,58,237,.35);
+      cursor:pointer;
+      transition: transform .06s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{
+      box-shadow: 0 12px 28px rgba(124,58,237,.45);
+      filter: brightness(1.05);
+    }
+    .btn:active{
+      transform: translateY(1px);
+      box-shadow: 0 8px 18px rgba(124,58,237,.35);
+    }
+
+    /* Result card */
+    .result{
+      margin-top: 10px;
+      background: rgba(34,211,238,0.10);
+      border:1px solid rgba(34,211,238,0.25);
+      border-radius:12px;
+      padding:12px 14px;
+      display:flex; justify-content:space-between; align-items:center;
+      gap:10px;
+    }
+    .result .label{
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .result .value{
+      font-size: clamp(18px, 2.6vw, 22px);
+      font-weight: 700;
+      color: #eafcff;
+      text-shadow: 0 1px 0 rgba(0,0,0,.25);
+      min-height: 1.6em;
+    }
+    .hint{
+      margin-top:6px;
+      font-size:12px; color: var(--muted);
+    }
+
+    /* Error text style inside result */
+    .error{
+      color: var(--error);
+      text-shadow: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-label="Calculator">
+    <div class="header">
+      <div>
+        <h1>Calculator</h1>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="inp1">Input 1</label>
+        <input type="number" id="inp1" placeholder="e.g., 10" inputmode="decimal"/>
+      </div>
+
+      <div class="field">
+        <label for="inp2">Input 2</label>
+        <input type="number" id="inp2" placeholder="e.g., 5" inputmode="decimal"/>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="operation">Operation</label>
+          <select id="operation" aria-label="Select operation">
+            <option value="+">Add (+)</option>
+            <option value="-">Subtract (-)</option>
+            <option value="*">Multiply (*)</option>
+            <option value="/">Divide (/)</option>
+            <option value="%">Modulo (%)</option>
+          </select>
+        </div>
+
+        <button class="btn" type="button" id="bttn" aria-label="Calculate">
+          Calculate
+        </button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span class="label">Result</span>
+        <span id="ans" class="value">—</span>
+      </div>
+
+      <div class="hint">Tip: Press <strong>Enter</strong> to calculate.</div>
+    </div>
+  </main>
+
+  <script>
+    const inp1El = document.getElementById("inp1");
+    const inp2El = document.getElementById("inp2");
+    const opEl   = document.getElementById("operation");
+    const btn    = document.getElementById("bttn");
+    const ansEl  = document.getElementById("ans");
+
+    function calculate(){
+      const a = Number(inp1El.value);
+      const b = Number(inp2El.value);
+      const op = opEl.value;
+
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        ansEl.textContent = "Please enter both numbers.";
+        ansEl.classList.add("error");
+        return;
+      } else {
+        ansEl.classList.remove("error");
+      }
+
+      let result;
+      switch(op){
+        case "+": result = a + b; break;
+        case "-": result = a - b; break;
+        case "*": result = a * b; break;
+        case "/":
+          if (b === 0){
+            ansEl.textContent = "Cannot divide by zero.";
+            ansEl.classList.add("error");
+            return;
+          }
+          result = a / b;
+          break;
+        case "%":
+          if (b === 0){
+            ansEl.textContent = "Cannot modulo by zero.";
+            ansEl.classList.add("error");
+            return;
+          }
+          result = a % b;
+          break;
+        default:
+          ansEl.textContent = "Unknown operation.";
+          ansEl.classList.add("error");
+          return;
+      }
+      // Nicely formatted result (trim long decimals)
+      const formatted = Number.isFinite(result) ? (+result.toFixed(6)).toString() : String(result);
+      ansEl.textContent = formatted;
+    }
+
+    btn.addEventListener("click", calculate);
+
+    // Press Enter to calculate
+    [inp1El, inp2El, opEl].forEach(el => {
+      el.addEventListener("keydown", (e) => {
+        if(e.key === "Enter"){ calculate(); }
+      });
+    });
+  </script>
+</body>
+</html>
+``
